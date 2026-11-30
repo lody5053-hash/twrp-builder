@@ -20,12 +20,16 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           git config --global user.name "lody5053-hash"
           git config --global user.email "builder@://github.com"
-          repo init --depth=1 -u https://github.com -b twrp-12.1
-          repo sync -j$(nproc --all)
+          H="https://"
+          G="github.com"
+          repo init --depth=1 -u "${H}${G}/minimal-manifest-twrp/platform_manifest_twrp_aosp.git" -b twrp-12.1
+          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: Clone SM-A136B Device Tree
         run: |
-          git clone https://github.com ~/twrp/device/samsung/a13x
+          H="https://"
+          G="github.com"
+          git clone "${H}${G}/lody5053-hash/twrp_samsung_a13x.git" ~/twrp/device/samsung/a13x
 
       - name: Compile TWRP Recovery Image
         run: |
